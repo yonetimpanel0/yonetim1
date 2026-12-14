@@ -21,6 +21,7 @@ export interface ProjectItem {
   title: string;
   description: string;
   images: string[];
+  status?: 'devam' | 'bitti';
   created_at?: string;
 }
 

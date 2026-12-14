@@ -21,7 +21,7 @@ Next.js 15 + Supabase. **Cloudflare kullanılmaz.** Netlify, Vercel ya da kendi 
 1. [supabase.com](https://supabase.com) → projenizi açın (yoksa ücretsiz oluşturun).
 2. **SQL Editor → New query** → `supabase/schema.sql` içeriğini yapıştırın → **Run**.
    (Tabloları, görsel deposunu oluşturur ve eski "herkes yazabilir" izinlerini kapatır. Mevcut verilerinizi silmez.)
-3. **Project Settings → API** sayfasından iki değeri kopyalayın: **Project URL** ve **service_role** anahtarı.
+3. **Project URL** değerini ve **Project Settings → API Keys** sayfasından **secret** anahtarını (`sb_secret_...`) kopyalayın.
 
 ### 2) Ortam değişkenleri
 Barındırma panelinde şu üçünü ekleyin (`.env.example` dosyasına bakın):
@@ -29,7 +29,7 @@ Barındırma panelinde şu üçünü ekleyin (`.env.example` dosyasına bakın):
 | Ad | Değer |
 |---|---|
 | `SUPABASE_URL` | Project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | service_role anahtarı (**gizli**, kimseyle paylaşmayın) |
+| `SUPABASE_SERVICE_ROLE_KEY` | secret anahtarı (**gizli**, kimseyle paylaşmayın) |
 | `ADMIN_PASSWORD` | `/admin` için belirleyeceğiniz uzun şifre |
 
 ### 3) Yayınlama

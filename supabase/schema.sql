@@ -32,6 +32,7 @@ alter table public.projects
   add column if not exists title text,
   add column if not exists description text default '',
   add column if not exists images text[] default '{}',
+  add column if not exists status text default 'bitti',
   add column if not exists created_at timestamptz default now();
 
 -- 2) Güvenlik ----------------------------------------------------------------

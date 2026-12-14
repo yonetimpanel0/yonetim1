@@ -47,6 +47,7 @@ export default function AdminPage() {
   const [newProjectTitle, setNewProjectTitle] = useState('');
   const [newProjectDesc, setNewProjectDesc] = useState('');
   const [newProjectFiles, setNewProjectFiles] = useState<File[]>([]);
+  const [newProjectStatus, setNewProjectStatus] = useState<'devam' | 'bitti'>('devam');
 
   const showNotice = (msg: string) => {
     setSavedNotice(msg);
@@ -207,6 +208,7 @@ export default function AdminPage() {
           title: newProjectTitle.trim(),
           description: newProjectDesc.trim(),
           images,
+          status: newProjectStatus,
         }),
       });
       setProjects((prev) => [{ ...res.project, images: res.project.images || [] }, ...prev]);
@@ -217,6 +219,19 @@ export default function AdminPage() {
     } catch (err) {
       setSavedNotice('');
       report(err, 'Proje eklenirken hata oluştu');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleStatusChange = async (id: string, status: 'devam' | 'bitti') => {
+    setBusy(true);
+    try {
+      await api(`/projects/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+      setProjects((prev) => prev.map((p) => (p.id === id ? { ...p, status } : p)));
+      showNotice('Durum güncellendi');
+    } catch (err) {
+      report(err, 'Güncellenemedi');
     } finally {
       setBusy(false);
     }
@@ -576,7 +591,7 @@ export default function AdminPage() {
         {/* 3. Projeler Yönetimi */}
         <section className="p-6 sm:p-8 rounded-2xl led-panel-dark space-y-6">
           <h2 className="text-lg font-bold border-b border-white/10 pb-3">
-            3. Projeler (Sınırsız Görselli)
+            3. İşler (Devam Eden / Bitmiş)
           </h2>
 
           <div className="p-5 rounded-xl bg-zinc-900/70 border border-white/10 space-y-4">
@@ -600,6 +615,16 @@ export default function AdminPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
+              <select
+                aria-label="İş durumu"
+                value={newProjectStatus}
+                onChange={(e) => setNewProjectStatus(e.target.value as 'devam' | 'bitti')}
+                className="px-3 py-2 rounded-lg bg-zinc-950 border border-white/15 text-xs focus:outline-none focus:border-white/40"
+              >
+                <option value="devam">Devam eden iş</option>
+                <option value="bitti">Bitmiş iş</option>
+              </select>
+
               <label className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-dashed border-white/25 hover:border-white/50 cursor-pointer text-xs sm:text-sm text-zinc-300 transition">
                 <ImagePlus className="w-4 h-4" />
                 <span>Görselleri Seç (Çoklu / Sınırsız)</span>
@@ -644,6 +669,16 @@ export default function AdminPage() {
                   </div>
 
                   <div className="flex items-center gap-2">
+                    <select
+                      aria-label="İş durumu"
+                      value={proj.status === 'devam' ? 'devam' : 'bitti'}
+                      onChange={(e) => handleStatusChange(proj.id, e.target.value as 'devam' | 'bitti')}
+                      disabled={busy}
+                      className="px-3 py-2 rounded-lg bg-zinc-950 border border-white/15 text-xs focus:outline-none focus:border-white/40"
+                    >
+                      <option value="devam">Devam ediyor</option>
+                      <option value="bitti">Bitti</option>
+                    </select>
                     <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer text-xs font-medium transition">
                       <ImagePlus className="w-3.5 h-3.5" />
                       <span>Fotoğraf Ekle</span>

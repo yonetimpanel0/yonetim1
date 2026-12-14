@@ -60,7 +60,7 @@ export default function SiteView({ settings, slides, projects }: SiteViewProps) 
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium opacity-85">
             <a href="#hakkimizda" className="hover:opacity-100 transition">Hakkımızda</a>
             <a href="#misyon-vizyon" className="hover:opacity-100 transition">Misyon & Vizyon</a>
-            <a href="#projeler" className="hover:opacity-100 transition">Projeler</a>
+            <a href="#projeler" className="hover:opacity-100 transition">İşlerimiz</a>
             <a href="#ulasim" className="hover:opacity-100 transition">Ulaşım</a>
           </nav>
 
@@ -150,22 +150,30 @@ export default function SiteView({ settings, slides, projects }: SiteViewProps) 
           </section>
         )}
 
-        {/* 4. Projeler */}
+        {/* 4. İşler: devam edenler ve bitenler ayrı ayrı */}
         {projects.length > 0 && (
-          <section id="projeler" className="scroll-mt-24 space-y-8">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Projelerimiz</h2>
-              <p className={`text-sm mt-1 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                Görselleri yana kaydırarak veya okları kullanarak inceleyebilirsiniz.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {projects.map((project) => (
-                <ProjectCard key={project.id} project={project} isDark={isDark} />
+          <div id="projeler" className="scroll-mt-24 space-y-16">
+            {[
+              { title: 'Devam Eden İşler', items: projects.filter((p) => p.status === 'devam') },
+              { title: 'Bitmiş İşler', items: projects.filter((p) => p.status !== 'devam') },
+            ]
+              .filter((group) => group.items.length > 0)
+              .map((group) => (
+                <section key={group.title} className="space-y-8">
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{group.title}</h2>
+                    <p className={`text-sm mt-1 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                      Görselleri yana kaydırarak veya okları kullanarak inceleyebilirsiniz.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    {group.items.map((project) => (
+                      <ProjectCard key={project.id} project={project} isDark={isDark} />
+                    ))}
+                  </div>
+                </section>
               ))}
-            </div>
-          </section>
+          </div>
         )}
 
         {/* 5. En Altta Ulaşım & Otomatik WhatsApp / Instagram Butonları */}
